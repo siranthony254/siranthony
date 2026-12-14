@@ -1,5 +1,5 @@
-'use client'
-import { useMemo, useState } from 'react'
+﻿'use client'
+import { useMemo, useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Search, X } from 'lucide-react'
@@ -23,7 +23,7 @@ export interface PostCardData {
 
 const PAGE_SIZE = 8
 
-// ── Lead post: one wide card above the grid ──────────────────────
+// ── Lead post: one wide card above the grid ───────────────────────
 function LeadCard({ post }: { post: PostCardData }) {
   return (
     <Link href={`/conversations/${post.slug}`} className="group block mb-12">
@@ -75,7 +75,7 @@ function LeadCard({ post }: { post: PostCardData }) {
   )
 }
 
-// ── Standard card ────────────────────────────────────────────────
+// ── Standard card ─────────────────────────────────────────────────
 function PostCard({ post }: { post: PostCardData }) {
   return (
     <Link href={`/conversations/${post.slug}`} className="group block h-full">
@@ -121,13 +121,20 @@ function PostCard({ post }: { post: PostCardData }) {
 
 interface PostsExplorerProps {
   posts: PostCardData[]
+  perPage?: number
+  resetKey?: string
   /** Given hero treatment when nobody is searching. Still searchable. */
   lead?: PostCardData
 }
 
-export function PostsExplorer({ posts, lead }: PostsExplorerProps) {
+export function PostsExplorer({ posts, perPage = PAGE_SIZE, resetKey, lead }: PostsExplorerProps) {
   const [query, setQuery] = useState('')
-  const [visible, setVisible] = useState(PAGE_SIZE)
+  const [visible, setVisible] = useState(perPage)
+
+  useEffect(() => {
+    setQuery('')
+    setVisible(perPage)
+  }, [resetKey, perPage])
 
   const searching = query.trim().length > 0
 
@@ -162,9 +169,9 @@ export function PostsExplorer({ posts, lead }: PostsExplorerProps) {
             value={query}
             onChange={e => {
               setQuery(e.target.value)
-              setVisible(PAGE_SIZE)
+              setVisible(perPage)
             }}
-            placeholder="Search these conversations…"
+            placeholder="Search these conversations..."
             aria-label="Search conversations"
             className="w-full bg-navy/60 border border-gold/15 rounded-full pl-11 pr-11 py-3 font-body text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/50 transition-colors"
           />
@@ -208,7 +215,7 @@ export function PostsExplorer({ posts, lead }: PostsExplorerProps) {
 
           {hasMore && (
             <div className="mt-12 text-center">
-              <button type="button" onClick={() => setVisible(v => v + PAGE_SIZE)} className="btn-ghost">
+              <button type="button" onClick={() => setVisible(v => v + perPage)} className="btn-ghost">
                 Load more ({results.length - visible} left)
               </button>
             </div>

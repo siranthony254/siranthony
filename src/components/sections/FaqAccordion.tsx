@@ -1,12 +1,12 @@
-'use client'
+﻿'use client'
 
 import { useState } from 'react'
 import { Plus, Minus } from 'lucide-react'
 import { AnimatedSection } from '@/components/ui'
-import type { Faq } from '@/types'
+import type { FAQ } from '@/types'
 
 interface FaqAccordionProps {
-  faqs: Faq[]
+  faqs: FAQ[]
 }
 
 export function FaqAccordion({ faqs }: FaqAccordionProps) {

@@ -1,8 +1,8 @@
-'use client'
+﻿'use client'
 import { useInView } from 'react-intersection-observer'
 import { cn } from '@/lib/utils'
 
-// ── AnimatedSection ──────────────────────────────────────────────
+// ── AnimatedSection ───────────────────────────────────────────────
 interface AnimatedSectionProps {
   children: React.ReactNode
   className?: string
@@ -37,7 +37,7 @@ export function AnimatedSection({
   )
 }
 
-// ── GoldLine ─────────────────────────────────────────────────────
+// ── GoldLine ──────────────────────────────────────────────────────
 export function GoldLine({ className }: { className?: string }) {
   return (
     <span
@@ -50,14 +50,14 @@ export function GoldLine({ className }: { className?: string }) {
   )
 }
 
-// ── Eyebrow ──────────────────────────────────────────────────────
+// ── Eyebrow ───────────────────────────────────────────────────────
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <p className={cn('eyebrow', className)}>{children}</p>
   )
 }
 
-// ── RippleCircles ────────────────────────────────────────────────
+// ── RippleCircles ─────────────────────────────────────────────────
 export function RippleCircles({ className }: { className?: string }) {
   return (
     <div className={cn('ripple-container', className)}>
@@ -70,7 +70,7 @@ export function RippleCircles({ className }: { className?: string }) {
   )
 }
 
-// ── CategoryBadge ────────────────────────────────────────────────
+// ── CategoryBadge ─────────────────────────────────────────────────
 import { CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/utils'
 
 export function CategoryBadge({ category }: { category: string }) {
@@ -86,10 +86,10 @@ export function CategoryBadge({ category }: { category: string }) {
   )
 }
 
-// ── SectionHeader ────────────────────────────────────────────────
+// ── SectionHeader ─────────────────────────────────────────────────
 interface SectionHeaderProps {
   eyebrow: string
-  title: string
+  title: React.ReactNode
   subtitle?: string
   centered?: boolean
   className?: string
@@ -116,9 +116,8 @@ export function SectionHeader({
   )
 }
 
-// ── ShareButton ────────────────────────────────────────────────────
+// ── ShareButton ───────────────────────────────────────────────────
 export { ShareButton } from './ShareButton'
 
-// ── BlogCount ──────────────────────────────────────────────────────
+// ── BlogCount ─────────────────────────────────────────────────────
 export { BlogCount } from './BlogCount'
-

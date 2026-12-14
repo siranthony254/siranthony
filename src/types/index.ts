@@ -127,6 +127,9 @@ export interface GalleryCollection {
   heroSubtitle?: string
 }
 
+// Backward-compatible alias used by some components
+export type Gallery = GalleryCollection
+
 // ─── Case Study (Body of Work) ───────────────────────────────────
 export interface CaseStudyResource {
   title?: string
@@ -179,6 +182,9 @@ export interface FAQ {
   order?: number
 }
 
+// Backward-compatible alias
+export type Faq = FAQ
+
 // ─── Impact Numbers ───────────────────────────────────────────────
 export interface ImpactStat {
   label: string
@@ -194,6 +200,19 @@ export interface ImpactNumbers {
     conversationsDone?: number
   }
   impactMovements?: ImpactStat[]
+}
+
+// ─── Video Conversations ─────────────────────────────────────────
+export interface VideoConversation {
+  _id: string
+  title: string
+  embedLink: string
+  description?: string
+  category?: PostCategory
+  recordedAt?: string
+  publishedAt?: string
+  featured?: boolean
+  order?: number
 }
 
 // ─── Ebooks ──────────────────────────────────────────────────────

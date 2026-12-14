@@ -1,4 +1,4 @@
-import Link from 'next/link'
+﻿import Link from 'next/link'
 import { Rss, ArrowRight } from 'lucide-react'
 import { ShareBlogLinks } from '@/components/ui/ShareBlogLinks'
 
@@ -19,8 +19,9 @@ interface BlogSidebarProps {
   sections: SidebarSection[]
   recent: SidebarRecentPost[]
   active: string
-  total: number
-  shareUrl: string
+  total?: number
+  totalCount?: number
+  shareUrl?: string
 }
 
 function Widget({ title, children }: { title: string; children: React.ReactNode }) {
@@ -33,7 +34,9 @@ function Widget({ title, children }: { title: string; children: React.ReactNode 
   )
 }
 
-export function BlogSidebar({ sections, recent, active, total, shareUrl }: BlogSidebarProps) {
+export function BlogSidebar({ sections, recent, active, total, totalCount, shareUrl }: BlogSidebarProps) {
+  const totalValue = totalCount ?? total ?? 0
+  const resolvedShareUrl = shareUrl ?? 'https://siranthony.online/conversations'
   return (
     <aside className="space-y-6 lg:sticky lg:top-28">
       {/* Sections — the topic index */}
@@ -50,7 +53,7 @@ export function BlogSidebar({ sections, recent, active, total, shareUrl }: BlogS
               }`}
             >
               <span>All conversations</span>
-              <span className="text-xs text-cream/30 tabular-nums">{total}</span>
+              <span className="text-xs text-cream/30 tabular-nums">{totalValue}</span>
             </Link>
           </li>
           {sections.map(section => (
@@ -92,7 +95,7 @@ export function BlogSidebar({ sections, recent, active, total, shareUrl }: BlogS
 
       {/* Share + subscribe */}
       <Widget title="Follow along">
-        <ShareBlogLinks url={shareUrl} />
+        <ShareBlogLinks url={resolvedShareUrl} />
         <a
           href="/conversations/rss.xml"
           className="inline-flex items-center gap-2 mt-5 font-body text-xs text-cream/50 hover:text-gold transition-colors"

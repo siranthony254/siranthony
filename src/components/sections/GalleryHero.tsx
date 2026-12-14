@@ -1,8 +1,8 @@
-import Image from 'next/image'
+﻿import Image from 'next/image'
 import { urlFor } from '@/lib/sanity'
-import type { Gallery } from '@/types'
+import type { GalleryCollection } from '@/types'
 
-interface GalleryHeroProps { galleries: Gallery[] }
+interface GalleryHeroProps { galleries: GalleryCollection[] }
 
 export function GalleryHero({ galleries }: GalleryHeroProps) {
   // Use the first gallery for hero content, or fallback
@@ -15,7 +15,7 @@ export function GalleryHero({ galleries }: GalleryHeroProps) {
         <div className="absolute inset-0">
           <Image
             src={urlFor(heroGallery.heroImage).width(1600).auto('format').url()}
-            alt={heroGallery.heroImage.alt || heroGallery.heroTitle}
+            alt={heroGallery.heroImage.alt || heroGallery.heroTitle || 'Gallery image'}
             fill
             sizes="100vw"
             quality={75}
@@ -41,9 +41,6 @@ export function GalleryHero({ galleries }: GalleryHeroProps) {
           )}
         </div>
       </div>
-      
-      {/* Decorative bottom border */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
     </section>
   )
 }

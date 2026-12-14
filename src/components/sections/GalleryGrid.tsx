@@ -1,19 +1,21 @@
-'use client'
+﻿'use client'
 
 import Image from 'next/image'
 import { useState } from 'react'
 import { X, ZoomIn } from 'lucide-react'
 import { AnimatedSection } from '@/components/ui'
 import { urlFor } from '@/lib/sanity'
-import type { Gallery } from '@/types'
+import type { GalleryCollection, GalleryImage, SanityImage } from '@/types'
 
-interface GalleryGridProps { galleries: Gallery[] }
+interface GalleryGridProps { galleries: GalleryCollection[] }
+type GalleryItem = GalleryImage & { galleryTitle: string; id: string }
+type SelectedImage = { image: SanityImage; alt: string; caption?: string }
 
 export function GalleryGrid({ galleries }: GalleryGridProps) {
-  const [selectedImage, setSelectedImage] = useState<{ image: any; alt: string; caption?: string } | null>(null)
+  const [selectedImage, setSelectedImage] = useState<SelectedImage | null>(null)
   
   // Flatten all images from all galleries
-  const allImages = galleries?.flatMap(gallery => {
+  const allImages: GalleryItem[] = galleries?.flatMap(gallery => {
     return gallery.images?.map((img, index) => ({
       ...img,
       galleryTitle: gallery.title,
@@ -38,17 +40,17 @@ export function GalleryGrid({ galleries }: GalleryGridProps) {
           {allImages.map((item, index) => (
             <AnimatedSection key={item.id} delay={index * 100}>
               <div 
-                className="relative group cursor-pointer overflow-hidden rounded-lg card-navy"
+                className="group relative aspect-square overflow-hidden rounded-lg cursor-pointer bg-navy/50"
                 onClick={() => setSelectedImage({
                   image: item.image,
-                  alt: item.image.alt || '',
-                  caption: item.image.caption
+                  alt: item.alt || item.image?.alt || item.caption || item.galleryTitle,
+                  caption: item.caption
                 })}
               >
-                <div className="aspect-square relative">
+                <div className="absolute inset-0">
                   <Image
-                    src={urlFor(item.image).width(800).auto('format').url()}
-                    alt={item.image.alt || ''}
+                    src={urlFor(item.image).width(900).height(900).auto('format').url()}
+                    alt={item.alt || item.image?.alt || item.caption || item.galleryTitle}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     quality={70}
@@ -58,9 +60,9 @@ export function GalleryGrid({ galleries }: GalleryGridProps) {
                     <ZoomIn className="text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300" size={32} />
                   </div>
                 </div>
-                {item.image.caption && (
+                {item.caption && (
                   <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-navy/90 to-transparent">
-                    <p className="text-cream text-sm font-body">{item.image.caption}</p>
+                    <p className="text-cream text-sm font-body">{item.caption}</p>
                   </div>
                 )}
               </div>
