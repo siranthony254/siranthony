@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+﻿import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -11,7 +11,6 @@ import type { Author } from '@/types'
 export const metadata: Metadata = {
   title: 'About Sir Anthony',
   description:
-    // HIDDEN: Mic'd Up — original: 'Kenyan conversationalist, cultural thinker and writer. Founder of Mic\'d Up Initiative and REALWINNERS DIGITAL. My work sits where culture, identity and leadership meet.',
     'Kenyan conversationalist, cultural thinker and writer. Founder of REALWINNERS DIGITAL. My work sits where culture, identity and leadership meet.',
 }
 
@@ -118,155 +117,157 @@ export default async function AboutPage() {
 
               <p className="font-body text-cream/70 text-[0.95rem] leading-relaxed">
                 I remember arriving home after my first year at university. The following morning a
-                friend looked at me and asked, almost immediately: <em className="text-gold italic">"Are you still the same saint-like
-                person we knew — or have you become a drunkard like everyone else who goes
-                there?"</em>
-              </p>
-
-              <p className="font-body text-cream/70 text-[0.95rem] leading-relaxed border-l-2 border-gold/30 pl-6 italic">
-                We laughed. We were used to joking. But the question stayed with me — not the question
-                about me, but the question behind the question. Why had campus become associated with
-                that? With corruption. With the erosion of values. With the kind of person who comes back
-                different in ways that worry the people who love them.
+                friend and I sat down, and he asked me the question everyone asks: &ldquo;How is campus
+                so far?&rdquo; I answered honestly: &ldquo;It&apos;s fine.&rdquo; Then he looked at me with a
+                concern that I hadn&apos;t expected and said, &ldquo;No, I mean how is it? I&apos;m worried.
+                I don&apos;t want you to go there and be changed and come back a different person, like so
+                many others.&rdquo;
               </p>
 
               <p className="font-body text-cream/70 text-[0.95rem] leading-relaxed">
-                I thought about the advice I had received before joining. <em className="text-gold italic">Campus corrupts. Don't lose
-                yourself. Don't become immoral.</em> Fear dressed as concern. Joining university was supposed
-                to be a dawn signal — a beginning, but somewhere along the way, fear had grown louder than
-                the hope.
+                That conversation stayed with me. Not because the concern was unusual, but because of
+                the assumption underneath it: that campus changes people, and those changes are almost
+                always for the worse. What interested me was that people don&apos;t just change, they are
+                constantly being shaped by the culture around them, and very few of us ever stop to ask
+                who, or what, is doing the shaping.
               </p>
 
               <p className="font-body text-cream/70 text-[0.95rem] leading-relaxed">
-                What my friend was really asking was whether the campus culture had changed my way of
-                life. And that question became a burden I could not put down. A conversation about culture
-                and formation that I have been carrying ever since.
+                That realisation is what led me to start having these conversations publicly. To ask
+                the questions that most people feel but rarely articulate. And to help individuals,
+                organisations, and movements think more clearly about the cultures they are living in,
+                the values they are absorbing, and the influence they are already exercising — whether
+                they know it or not.
               </p>
+
+              <div className="pt-4 border-t border-gold/10">
+                <p className="font-body text-cream/45 text-sm leading-relaxed">
+                  I&apos;m Kenyan by birth and formation. I live and work in Nairobi, but the questions I
+                  ask have no borders. They land wherever people are paying attention.
+                </p>
+              </div>
             </AnimatedSection>
           </div>
         </div>
       </section>
 
-      {/* Profile Section */}
-      <section className="section-pad bg-navy border-t border-gold/10">
+      {/* What I believe */}
+      <section className="section-pad bg-navy">
         <div className="container-site">
-          <AnimatedSection>
-            <div className="space-y-6 mb-10">
-              <h2 className="font-display text-3xl md:text-4xl font-semibold text-cream">
-                Anthony Munene
-              </h2>
-              <p className="eyebrow">Known as Sir Anthony · Conversationalist &amp; Cultural Thinker</p>
-              <div className="flex gap-2 max-w-2xl">
-                <div className="w-1 h-1 rounded-full bg-gold mt-3 flex-shrink-0" />
-                <p className="font-body text-cream text-lg md:text-xl leading-relaxed">
-                  <em>I lead conversations that <strong>disturb the comfortable</strong> — and <strong>comfort the disturbed.</strong></em>
-                  <span className="block font-body not-italic text-xs text-cream/40 mt-2">
-                    To borrow a line often credited to Cesar A. Cruz.
-                  </span>
-                </p>
-              </div>
-            </div>
+          <SectionHeader
+            eyebrow="My convictions"
+            title="What I believe"
+            subtitle="A few things I keep coming back to, in the work and in my own life."
+            className="mb-16"
+          />
 
-            <div className="flex flex-wrap gap-3 mb-12">
-              {['Cultural Thinker', 'Conversationalist', 'Speaker', 'Writer', 'Nairobi, Kenya'].map((tag) => (
-                <span key={tag} className="px-4 py-2 rounded-full border border-gold/30 text-gold text-sm font-body">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </AnimatedSection>
-
-          {/* The Work */}
-          <AnimatedSection delay={100}>
-            <div className="space-y-6 mb-12">
-              <p className="eyebrow">The Work</p>
-              <p className="font-body text-cream/70 text-lg leading-relaxed max-w-3xl">
-                My work begins with a single observation: culture is not what your tribe did. It is what you do —
-                every day, in the small ignored things nobody is examining. The way a campus forms a student. The
-                way an organisation rewards its people. The way a family transmits its values without knowing it is
-                doing so.
-              </p>
-              <p className="font-body text-cream/70 text-lg leading-relaxed max-w-3xl">
-                These small things compound. By the time anyone notices — the culture has already been built.
-                Without intention. Without examination. Often without consent. <strong className="text-cream">I exist to start the
-                conversations that change that.</strong>
-              </p>
-            </div>
-          </AnimatedSection>
-
-          {/* Where I Work */}
-          <AnimatedSection delay={150}>
-            <div className="space-y-6 mb-12">
-              <p className="eyebrow">Where I Work</p>
-              <p className="font-body text-cream/70 text-lg leading-relaxed max-w-3xl">
-                Based in Nairobi, Kenya, I work with individuals, organisations, campuses, and institutions across
-                Africa — helping them see the culture they have built, develop the thinking to shape it deliberately,
-                and find the language to carry it with integrity.
-              </p>
-              {/* HIDDEN: Mic'd Up — uncomment this paragraph, and change "I also founded" below back to "And I founded".
-              <p className="font-body text-cream/70 text-lg leading-relaxed max-w-3xl">
-                I am also the founder of <strong className="text-cream">Mic'd Up Initiative</strong> — a campus-centred movement committed to
-                discovering voices, shaping leaders, and building responsible cultural influence among the youngest
-                and most formative generation on the continent.
-              </p>
-              */}
-              <p className="font-body text-cream/70 text-lg leading-relaxed max-w-3xl">
-                I also founded <strong className="text-cream">REALWINNERS DIGITAL</strong>, a studio built on the same
-                belief: a brand&apos;s website is the first conversation its customers have with it. The studio
-                handles websites and digital strategy, so this site can stay focused on ideas, speaking and training.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          {/* How I work — plain rows, no cards, no icons */}
-          <AnimatedSection delay={150} direction="in">
-            <div className="mb-14">
-              <p className="eyebrow mb-8">How I work</p>
-              <div className="space-y-7 max-w-3xl">
-                {VALUES.map(value => (
-                  <div key={value.title} className="border-l border-gold/20 pl-6">
-                    <h3 className="font-display text-lg font-semibold text-cream mb-2">
-                      {value.title}
-                    </h3>
-                    <p className="font-body text-cream/60 leading-relaxed">{value.body}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {VALUES.map((v, i) => (
+              <AnimatedSection key={v.title} delay={i * 100}>
+                <div className="card-navy p-7 h-full">
+                  <div className="flex items-start gap-4">
+                    <span className="font-display text-4xl font-light text-gold/20 leading-none flex-shrink-0 mt-1">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-xl font-semibold text-cream mb-3">{v.title}</h3>
+                      <p className="font-body text-sm text-cream/55 leading-relaxed">{v.body}</p>
+                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          </AnimatedSection>
-
-          {/* Closing Quote */}
-          <AnimatedSection delay={200} className="mt-16 pt-12 border-t border-gold/10">
-            <p className="font-display italic text-gold text-2xl md:text-3xl leading-relaxed max-w-2xl">
-              "Who made you normal? That is the question. That is the work."
-            </p>
-            <p className="eyebrow mt-6">— Sir Anthony</p>
-          </AnimatedSection>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
         </div>
       </section>
 
-      <Ventures compact />
-
-      {/* CTA */}
-      <section className="section-pad bg-navy border-t border-gold/10">
-        <div className="container-site text-center">
+      {/* Philosophy */}
+      <section className="section-pad bg-navy/95">
+        <div className="container-site max-w-3xl">
           <AnimatedSection>
-            <p className="eyebrow mb-6">The Next Step</p>
-            <h2 className="font-display text-4xl md:text-5xl font-semibold text-cream mb-6">
-              Start the conversation.
+            <p className="eyebrow mb-5">What guides the work</p>
+            <GoldLine className="mb-8" />
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-cream mb-8">
+              An examined life. <span className="text-gold">A deliberate one.</span>
             </h2>
-            <p className="font-body text-cream/55 text-lg max-w-xl mx-auto mb-10">
-              Whether you want to read, to bring me into your organisation,
-              or to bring this conversation to your context — the door is open.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              {/* HIDDEN: Speaking — <Link href="/speaking" className="btn-gold">Speaking &amp; training <ArrowRight size={14} /></Link> */}
-              <Link href="/contact" className="btn-gold">Get in touch <ArrowRight size={14} /></Link>
-              <Link href="/conversations" className="btn-ghost">Read the conversations</Link>
+          </AnimatedSection>
+
+          <AnimatedSection delay={100}>
+            <div className="space-y-6 font-body text-cream/65 leading-relaxed">
+              <p>
+                Most of us are living inside ideas we never chose. We absorbed them — from our
+                families, our schools, our timelines — and then we built our lives on top of them
+                without ever stopping to ask whether they were true. That is how culture works. It
+                does not announce itself. It simply becomes normal.
+              </p>
+              <p>
+                I do not think that is good enough. Not for individuals, not for organisations, and
+                not for the generation coming up behind us. The things we treat as normal are shaping
+                us every day, and most of them were never examined.
+              </p>
+              <p>
+                My work is built on a simple conviction: culture shapes identity, identity shapes
+                leadership, and leadership shapes society. So if you want to change what a place
+                becomes, you have to start with what it has accepted as normal.
+              </p>
+              <p>
+                That is the work. <em className="text-gold not-italic">Not to hand people new opinions, but to help them see clearly
+                enough to choose their own.</em> To move from inheriting culture to building it — on
+                purpose.
+              </p>
             </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={200} className="mt-12 pt-10 border-t border-gold/10">
+            <p className="font-display italic text-2xl text-gold/80 leading-relaxed">
+              &ldquo;We make our choices, and then our choices make us.&rdquo;
+            </p>
+            <p className="font-body text-sm text-cream/30 mt-3 tracking-widest uppercase">
+              — Sir Anthony
+            </p>
           </AnimatedSection>
         </div>
       </section>
+
+      {/* The Work (single page, continuous scroll) */}
+      <section id="work" className="section-pad bg-navy scroll-mt-24">
+        <div className="container-site max-w-3xl">
+          <AnimatedSection direction="in">
+            <p className="eyebrow mb-5">The work</p>
+            <GoldLine className="mb-8" />
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-cream mb-8">
+              The work, <span className="text-gold">up close.</span>
+            </h2>
+            <div className="space-y-6 font-body text-cream/65 leading-relaxed">
+              <p>
+                I think with organisations, institutions, and communities about culture, leadership,
+                identity, and the habits a place has learned to call normal. Sometimes that is a room
+                that needs a conversation it has been putting off. Sometimes it is a team that needs
+                a clearer way of seeing itself.
+              </p>
+              <p>
+                The shape of the work depends on the room. A keynote or public conversation, a
+                training programme, or a longer advisory engagement when the question goes deeper
+                than a single session. If you have a room in mind, the best place to start is a
+                message.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 font-body text-sm text-gold hover:text-gold-light transition-colors mt-10 border-b border-gold/30 hover:border-gold/70 pb-0.5"
+            >
+              Start the conversation <ArrowRight size={13} />
+            </Link>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      <Ventures
+        id="ventures"
+        eyebrow="Also"
+        title="Something I built."
+        subtitle="Alongside the cultural work, I founded a studio that builds the conversations brands have online."
+      />
     </>
   )
 }

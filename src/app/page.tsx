@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+﻿import type { Metadata } from 'next'
 import { HeroSection }          from '@/components/sections/HeroSection'
 import { ImpactNumbersSection } from '@/components/sections/ImpactNumbers'
 import { OriginStory }          from '@/components/sections/OriginStory'
@@ -8,7 +8,6 @@ import { TestimonialStrip }     from '@/components/sections/HomeSections'
 import { Ventures }             from '@/components/sections/Ventures'
 import { HomeCTA }              from '@/components/sections/HomeCTA'
 import { sanityFetch }          from '@/lib/sanity'
-import { withoutHiddenMicdupStats } from '@/lib/utils'
 import {
   FEATURED_POSTS_QUERY,
   TESTIMONIALS_QUERY,
@@ -43,8 +42,7 @@ export default async function HomePage() {
   const posts          = data?.featuredPosts || []
   const testimonials   = data?.testimonials || []
   const siteSettings   = data?.siteSettings
-  // HIDDEN: Mic'd Up — withoutHiddenMicdupStats drops the Mic'd Up stat while it is hidden.
-  const impactNumbers  = withoutHiddenMicdupStats(data?.impactNumbers)
+  const impactNumbers  = data?.impactNumbers
 
   return (
     <>

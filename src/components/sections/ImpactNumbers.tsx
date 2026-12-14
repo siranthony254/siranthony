@@ -1,11 +1,10 @@
-'use client'
+﻿'use client'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { motion } from 'framer-motion'
 import type { ImpactNumbers } from '@/types'
-import { isHiddenMicdup } from '@/lib/utils'
 
-// ─── Animated Counter ────────────────────────────────────────────
+// ─── Animated Counter ─────────────────────────────────────────────
 function AnimatedNumber({ target, duration = 1800 }: { target: number; duration?: number }) {
   const [count, setCount] = useState(0)
   const frameRef = useRef<number | null>(null)
@@ -35,7 +34,7 @@ function AnimatedNumber({ target, duration = 1800 }: { target: number; duration?
   return <span>{count.toLocaleString()}</span>
 }
 
-// ─── Stat Row ───────────────────────────────────────────────────
+// ─── Stat Row ─────────────────────────────────────────────────────
 function StatRow({
   label,
   value,
@@ -65,7 +64,7 @@ function StatRow({
   )
 }
 
-// ─── Category Card ───────────────────────────────────────────────
+// ─── Category Card ────────────────────────────────────────────────
 function CategoryCard({
   title,
   icon,
@@ -113,7 +112,7 @@ function CategoryCard({
   )
 }
 
-// ─── Main Component ──────────────────────────────────────────────
+// ─── Main Component ───────────────────────────────────────────────
 export function ImpactNumbersSection({ data }: { data?: ImpactNumbers | null }) {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
 
@@ -129,8 +128,7 @@ export function ImpactNumbersSection({ data }: { data?: ImpactNumbers | null }) 
   ].filter(s => s.value > 0)
 
   const movementStats: { label: string; value: number }[] = (data.impactMovements ?? []).filter(
-    // HIDDEN: Mic'd Up — the isHiddenMicdup check drops the Mic'd Up stat while it is hidden.
-    s => s.value > 0 && !isHiddenMicdup(s.label),
+    s => s.value > 0,
   )
 
   // If absolutely no data, render nothing
@@ -139,7 +137,7 @@ export function ImpactNumbersSection({ data }: { data?: ImpactNumbers | null }) 
 
   const categories = [
     { title: 'Speaking & Conversations', icon: '🎤', stats: speakingStats },
-    { title: 'Impact Movements & Initiatives', icon: '🌱', stats: movementStats },
+    { title: 'Impact Movements & Initiatives', icon: '🌍', stats: movementStats },
   ].filter(c => c.stats.length > 0)
 
   return (

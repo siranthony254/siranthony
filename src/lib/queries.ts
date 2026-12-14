@@ -1,4 +1,4 @@
-// ─── Posts / Conversations ──────────────────────────────────────
+﻿// ─── Posts / Conversations ─────────────────────────────────────────
 export const ALL_POSTS_QUERY = `
   *[_type == "post"] | order(publishedAt desc) {
     _id, title, slug, excerpt, publishedAt, category, featured,
@@ -33,7 +33,7 @@ export const FEATURED_POSTS_QUERY = `
   }
 `
 
-// ─── Video Conversations ──────────────────────────
+// ─── Video Conversations ───────────────────────────────────
 export const VIDEO_CONVERSATIONS_QUERY = `
   *[_type == "videoConversation"] | order(order asc, publishedAt desc) {
     _id, title, embedLink, description, category, recordedAt,
@@ -41,7 +41,7 @@ export const VIDEO_CONVERSATIONS_QUERY = `
   }
 `
 
-// ─── Author ─────────────────────────────────────────────────
+// ─── Author ───────────────────────────────────────────────────────
 export const AUTHOR_QUERY = `
   *[_type == "author"][0] {
     _id, name, slug, bio, role,
@@ -49,7 +49,7 @@ export const AUTHOR_QUERY = `
   }
 `
 
-// ─── Body of Work ──────────────────────────────
+// ─── Body of Work ────────────────────────────────────────
 export const CASE_STUDIES_QUERY = `
   *[_type == "caseStudy"] | order(order asc) {
     _id, title, slug, client, heroImage { asset->{ _id, url }, alt },
@@ -74,7 +74,7 @@ export const INTELLECTUAL_WORK_CATEGORIES_QUERY = `
   } | distinct(category, customCategory)
 `
 
-// ─── Ebooks ──────────────────────────────────
+// ─── Ebooks ──────────────────────────────────────────────────────
 // The `pdf` field is never projected into anything the browser can see.
 // It is read server-side only, in src/lib/purchases.ts.
 export const EBOOKS_QUERY = `
@@ -97,7 +97,7 @@ export const EBOOK_SLUGS_QUERY = `
   *[_type == "ebook" && defined(slug.current)].slug.current
 `
 
-// ─── Gallery ───────────────────────────────────────────────
+// ─── Gallery ─────────────────────────────────────────────────────
 export const GALLERY_QUERY = `
   *[_type == "gallery"] {
     _id, title, slug, description,
@@ -110,14 +110,14 @@ export const GALLERY_QUERY = `
   }
 `
 
-// ─── Speaking / Services ─────────────────────────────────────────
+// ─── Speaking / Services ──────────────────────────────────────────
 export const SPEAKING_TOPICS_QUERY = `
   *[_type == "speakingTopic"] | order(order asc) {
     _id, title, description, keyPoints, duration, audience, format
   }
 `
 
-// ─── Testimonials ────────────────────────────────────────────────
+// ─── Testimonials ─────────────────────────────────────────────────
 export const TESTIMONIALS_QUERY = `
   *[_type == "testimonial"] | order(order asc) {
     _id, quote, author, role, organization,
@@ -125,16 +125,7 @@ export const TESTIMONIALS_QUERY = `
   }
 `
 
-// ─── Mic'd Up Initiative ─────────────────────────────────────────
-export const MICDUP_EVENTS_QUERY = `
-  *[_type == "micdupEvent"] | order(date desc) {
-    _id, title, description, date, location, type,
-    image { asset->{ _id, url }, alt },
-    recap
-  }
-`
-
-// ─── Site Settings ───────────────────────────────────────────────
+// ─── Site Settings ────────────────────────────────────────────────
 export const SITE_SETTINGS_QUERY = `
   *[_type == "siteSettings"][0] {
     siteTitle, tagline, description,
@@ -144,7 +135,7 @@ export const SITE_SETTINGS_QUERY = `
   }
 `
 
-// ─── FAQ ─────────────────────────────────────────────────────────
+// ─── FAQ ──────────────────────────────────────────────────────────
 export const FAQ_QUERY = `
   *[_type == "faq"] | order(order asc) {
     _id, question, answer, category, order

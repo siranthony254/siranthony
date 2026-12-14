@@ -1,15 +1,13 @@
-import Link from 'next/link'
-import { ArrowRight, Quote } from 'lucide-react'
+﻿import Link from 'next/link'
+import { Quote } from 'lucide-react'
 import { AnimatedSection, SectionHeader } from '@/components/ui'
 import type { Testimonial } from '@/types'
-import { isHiddenMicdup } from '@/lib/utils'
 
 // ── TestimonialStrip ─────────────────────────────────────────────
 interface TestimonialStripProps { testimonials: Testimonial[] }
 
 export function TestimonialStrip({ testimonials: all }: TestimonialStripProps) {
-  // HIDDEN: Mic'd Up — testimonials that mention Mic'd Up are filtered out while it is hidden.
-  const testimonials = (all ?? []).filter(t => !isHiddenMicdup(t.quote, t.role, t.organization))
+  const testimonials = all ?? []
   if (testimonials.length === 0) {
     return null
   }

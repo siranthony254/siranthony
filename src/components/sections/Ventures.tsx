@@ -1,20 +1,10 @@
-import Link from 'next/link'
+﻿import Link from 'next/link'
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import { AnimatedSection, SectionHeader } from '@/components/ui'
 
 // The organisations Sir Anthony founded. This is the only place the personal
 // site talks about websites: the work itself lives at REALWINNERS DIGITAL.
 const VENTURES = [
-  // HIDDEN: Mic'd Up — uncomment this card and swap the heading text below back to the
-  // two-venture version (also commented below) to show the movement again.
-  // {
-  //   label: 'The movement',
-  //   name: "Mic'd Up Initiative",
-  //   body:
-  //     "A campus movement shaping how Africa's youngest generation thinks, speaks and leads. It discovers voices, forms leaders and builds responsible cultural influence where habits of mind are still being formed.",
-  //   primary: { href: '/micdup', label: "Why I started Mic'd Up", external: false },
-  //   secondary: { href: 'https://micdupinitiative.site', label: 'micdupinitiative.site', external: true },
-  // },
   {
     label: 'The studio',
     name: 'REALWINNERS DIGITAL',
@@ -30,11 +20,6 @@ const HEADING = {
   subtitle:
     'Culture is built in conversations. I founded a studio that builds those conversations on purpose, online.',
 }
-// HIDDEN: Mic'd Up — two-venture heading to restore with the Mic'd Up card:
-// const HEADING = {
-//   title: 'Two ventures, one conviction.',
-//   subtitle: 'Culture is built in conversations. I founded two organisations that build it on purpose: one on campuses, one online.',
-// }
 
 export function Ventures({
   compact = false,

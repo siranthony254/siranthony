@@ -1,20 +1,37 @@
-// ─── Shared ──────────────────────────────────────────────────────
-export interface SanitySlug { current: string }
-export interface SanityImage {
+﻿export interface SanityImage {
   asset: { _id: string; url: string }
   alt?: string
-  caption?: string
+  hotspot?: { x: number; y: number }
 }
 
-// ─── Author ──────────────────────────────────────────────────────
-export interface Author {
-  name: string
-  bio?: string
-  image?: { asset: { url: string }; alt?: string }
-  role?: string
+export interface SanitySlug { current: string }
+
+export interface PortableTextBlock {
+  _type: 'block'
+  _key: string
+  style?: string
+  children: { _type: string; _key: string; text: string; marks?: string[] }[]
+  markDefs?: { _key: string; _type: string; href?: string }[]
 }
+
+export type PortableText = (PortableTextBlock | { _type: string; _key: string; [key: string]: unknown })[]
 
 // ─── Post ────────────────────────────────────────────────────────
+export interface Post {
+  _id: string
+  title: string
+  slug: SanitySlug
+  excerpt: string
+  mainImage?: SanityImage
+  body?: PortableText
+  publishedAt: string
+  category: PostCategory
+  author?: Author
+  featured?: boolean
+  estimatedReadingTime?: number
+  seo?: SEO
+}
+
 export type PostCategory =
   | 'culture'
   | 'individual'
@@ -24,90 +41,26 @@ export type PostCategory =
   | 'family'
   | 'political'
 
-export interface Post {
+// ─── Author ──────────────────────────────────────────────────────
+export interface Author {
   _id: string
-  title: string
+  name: string
   slug: SanitySlug
-  excerpt: string
-  publishedAt: string
-  category: PostCategory
-  featured?: boolean
-  estimatedReadingTime?: number
-  mainImage?: SanityImage
-  author?: Author
-  body?: unknown[] // PortableText
-  seo?: {
-    metaTitle?: string
-    metaDescription?: string
-    ogImage?: { asset: { url: string } }
-  }
+  bio?: string
+  image?: SanityImage
+  role?: string
 }
 
-// ─── Video Conversation ──────────────────────────────
-export interface VideoConversation {
-  _id: string
-  title: string
-  embedLink: string
-  description?: string
-  category?: PostCategory
-  recordedAt?: string
-  publishedAt?: string
-  featured?: boolean
-  order?: number
-}
-
-// ─── Ebook ───────────────────────────────────
-export interface Ebook {
-  _id: string
-  title: string
-  slug: SanitySlug
-  subtitle?: string
-  description: string
-  priceKes: number
-  forSale?: boolean
-  pageCount?: number
-  publishedDate?: string
-  featured?: boolean
-  order?: number
-  contents?: string[]
-  preview?: unknown[] // PortableText
-  coverImage?: SanityImage
-}
-
-// ─── Gallery ─────────────────────────────────────────────────────
-export type GalleryCategory = 'events' | 'speaking' | 'media' | 'personal' | 'professional'
-
-export interface GalleryImage {
-  image: SanityImage
-  category?: GalleryCategory
-  order?: number
-}
-
-export interface Gallery {
-  _id: string
-  title: string
-  slug: SanitySlug
-  description?: string
-  heroImage: SanityImage
-  heroTitle: string
-  heroSubtitle?: string
-  images: GalleryImage[]
-  seo?: {
-    metaTitle?: string
-    metaDescription?: string
-    ogImage?: { asset: { url: string } }
-  }
-}
-
-// ─── Speaking Topic ──────────────────────────────────────────────
+// ─── Speaking Topic ───────────────────────────────────────────────
 export interface SpeakingTopic {
   _id: string
   title: string
   description: string
+  icon?: string
   keyPoints?: string[]
-  duration: string
-  audience: string
-  format?: string
+  duration?: string
+  audience?: string
+  format?: 'keynote' | 'workshop' | 'panel' | 'facilitation'
   order?: number
 }
 
@@ -117,31 +70,18 @@ export interface Testimonial {
   quote: string
   author: string
   role: string
-  organization: string
-  image?: { asset: { url: string } }
-  order: number
-}
-
-// ─── Mic'd Up Event ──────────────────────────────────────────────
-export type EventType = 'talk' | 'panel' | 'summit' | 'debate' | 'workshop'
-
-export interface MicdupEvent {
-  _id: string
-  title: string
-  description: string
-  date: string
-  location: string
-  type: EventType
+  organization?: string
   image?: SanityImage
-  recap?: string
+  category?: 'speaking' | 'brand' | 'general'
+  order?: number
 }
 
-// ─── Site Settings ───────────────────────────────────────────────
+// ─── Site Settings ────────────────────────────────────────────────
 export interface SiteSettings {
   siteTitle: string
   tagline: string
   description: string
-  socialLinks: {
+  socialLinks?: {
     twitter?: string
     linkedin?: string
     tiktok?: string
@@ -149,62 +89,98 @@ export interface SiteSettings {
     instagram?: string
     facebook?: string
   }
-  contactEmail: string
-  contactPhone: string
+  contactEmail?: string
+  contactPhone?: string
+  ogImage?: SanityImage
   homepageHeroImage?: SanityImage
+  announcementBanner?: {
+    text: string
+    link?: string
+    active: boolean
+  }
 }
 
-// ─── Body of Work Types ────────────────────────
+// ─── SEO ─────────────────────────────────────────────────────────
+export interface SEO {
+  metaTitle?: string
+  metaDescription?: string
+  ogImage?: SanityImage
+}
+
+// ─── Gallery ─────────────────────────────────────────────────────
+export interface GalleryImage {
+  image: SanityImage
+  caption?: string
+  alt?: string
+  category?: 'speaking' | 'events' | 'behind-the-scenes' | 'portrait' | 'culture'
+  order?: number
+}
+
+export interface GalleryCollection {
+  _id: string
+  title: string
+  slug: SanitySlug
+  description?: string
+  images: GalleryImage[]
+  heroImage?: SanityImage
+  heroTitle?: string
+  heroSubtitle?: string
+}
+
+// ─── Case Study (Body of Work) ───────────────────────────────────
+export interface CaseStudyResource {
+  title?: string
+  description?: string
+  url?: string
+  type?: 'link' | 'video' | 'article' | 'document'
+}
+
 export interface CaseStudy {
   _id: string
   title: string
-  slug: { _type: 'slug'; current: string }
-  client: string
+  slug: SanitySlug
+  client?: string
   heroImage?: SanityImage
-  challenge: string
-  culturalThinking: string
-  execution: string
-  outcome: string
+  challenge?: PortableText
+  culturalThinking?: PortableText
+  execution?: PortableText
+  outcome?: PortableText
+  additionalResources?: CaseStudyResource[]
   projectUrl?: string
-  additionalResources: {
-    title: string
-    description: string
-    url: string
-    type: 'document' | 'link' | 'video' | 'image'
-  }[]
   documentUpload?: { asset: { _id: string; url: string } }
-  featured: boolean
+  featured?: boolean
   order?: number
 }
 
+// ─── Intellectual Work ────────────────────────────────────────────
 export interface IntellectualWork {
   _id: string
   title: string
-  slug: { _type: 'slug'; current: string }
-  category: string
+  slug: SanitySlug
+  category: 'essay' | 'script' | 'poetry' | 'book' | 'other'
   customCategory?: string
-  description: string
-  content: string
-  publishedDate: string
+  description?: string
+  content?: PortableText
+  publishedDate?: string
   externalUrl?: string
   document?: { asset: { _id: string; url: string } }
   thumbnail?: SanityImage
-  featured: boolean
+  featured?: boolean
   order?: number
-  tags: string[]
+  tags?: string[]
 }
 
 // ─── FAQ ─────────────────────────────────────────────────────────
-export interface Faq {
+export interface FAQ {
   _id: string
   question: string
   answer: string
-  category: string
-  order: number
+  category?: string
+  order?: number
 }
 
 // ─── Impact Numbers ───────────────────────────────────────────────
-export interface ImpactMovementStat {
+export interface ImpactStat {
   label: string
   value: number
 }
@@ -217,5 +193,23 @@ export interface ImpactNumbers {
     workshopsFacilitated?: number
     conversationsDone?: number
   }
-  impactMovements?: ImpactMovementStat[]
+  impactMovements?: ImpactStat[]
+}
+
+// ─── Ebooks ──────────────────────────────────────────────────────
+export interface Ebook {
+  _id: string
+  title: string
+  slug: SanitySlug
+  subtitle?: string
+  description?: string
+  coverImage?: SanityImage
+  priceKes: number
+  forSale: boolean
+  pageCount?: number
+  publishedDate?: string
+  contents?: string[]
+  preview?: PortableText
+  featured?: boolean
+  order?: number
 }

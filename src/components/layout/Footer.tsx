@@ -1,4 +1,4 @@
-import Link from 'next/link'
+﻿import Link from 'next/link'
 import { Youtube, Instagram, Facebook, Linkedin, Twitter, Music2 } from 'lucide-react'
 import { sanityFetch } from '@/lib/sanity'
 import { SITE_SETTINGS_QUERY } from '@/lib/queries'
@@ -10,7 +10,6 @@ const NAV = [
   { href: '/conversations', label: 'Conversations' },
   { href: '/portfolio',     label: 'Body of Work' },
   { href: '/gallery',       label: 'Gallery' },
-  // HIDDEN: Mic'd Up — { href: '/micdup',        label: "Mic'd Up Initiative" },
   { href: '/contact',       label: 'Book Sir Anthony' },
 ]
 
@@ -114,16 +113,6 @@ export async function Footer() {
           </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-body tracking-wider uppercase">
             <span className="text-cream/30">Founder of</span>
-            {/* HIDDEN: Mic'd Up — uncomment to show it in the footer again.
-            <a
-              href="https://micdupinitiative.site"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold/60 hover:text-gold transition-colors"
-            >
-              Mic&apos;d Up Initiative →
-            </a>
-            */}
             <a
               href="https://realwinners.co.ke"
               target="_blank"

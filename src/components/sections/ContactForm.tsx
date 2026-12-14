@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState } from 'react'
 import { Send, CheckCircle } from 'lucide-react'
 
@@ -9,7 +9,6 @@ const INQUIRY_TYPES = [
   'Cultural Training (Organization)',
   'Cultural Training (School/Church)',
   'Cultural Advisory / Consulting',
-  // HIDDEN: Mic'd Up — "Mic'd Up Initiative Partnership",
   'Book / Writing',
   'Website or digital project',
   'General Inquiry',

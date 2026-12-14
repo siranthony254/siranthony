@@ -1,6 +1,6 @@
-# Sir Anthony — Personal Brand Site
+﻿# Sir Anthony â€” Personal Brand Site
 
-A production-grade personal brand site for Sir Anthony — conversationalist and cultural thinker. Built with Next.js 14 App Router, TypeScript, Tailwind CSS, Framer Motion, and Sanity CMS.
+A production-grade personal brand site for Sir Anthony â€” conversationalist and cultural thinker. Built with Next.js 14 App Router, TypeScript, Tailwind CSS, Framer Motion, and Sanity CMS.
 
 ---
 
@@ -22,13 +22,12 @@ A production-grade personal brand site for Sir Anthony — conversationalist and
 
 | Route            | Description                                    |
 |------------------|------------------------------------------------|
-| `/`              | Home — hero, impact numbers, posts, services  |
+| `/`              | Home â€” hero, impact numbers, posts, services  |
 | `/about`         | Biography, philosophy, timeline                |
 | `/conversations` | All posts with category filter                |
 | `/conversations/[slug]` | Individual post with PortableText body  |
-| `/portfolio`     | Body of Work — essays, scripts, poetry, books |
+| `/portfolio`     | Body of Work â€” essays, scripts, poetry, books |
 | `/gallery`       | Photo collections                              |
-| `/micdup`        | Mic'd Up Initiative — events, pillars, CTA    |
 | `/contact`       | Contact form + direct phone contacts           |
 | `/studio`        | Sanity CMS (protected in production)           |
 
@@ -63,9 +62,9 @@ STUDIO_PASSWORD=choose_a_strong_password
 ### 3. Create a Sanity project
 
 1. Go to [sanity.io/manage](https://sanity.io/manage)
-2. Create a new project — name it `sir-anthony`
+2. Create a new project â€” name it `sir-anthony`
 3. Copy the Project ID into `.env.local`
-4. Create a token with Read permissions → copy into `SANITY_API_TOKEN`
+4. Create a token with Read permissions â†’ copy into `SANITY_API_TOKEN`
 5. Add `http://localhost:3000` to CORS origins in the Sanity dashboard
 
 ### 4. Run development server
@@ -89,18 +88,16 @@ The Sanity Studio at `/studio` manages all content:
 - Categories: Culture, Individual, Leadership, Education, Ideas, Family, Political Culture
 
 ### Body of Work
-- **Intellectual Work** — essays, scripts, poetry, and books
-- **Case Studies** — long-form accounts of cultural engagements
+- **Intellectual Work** â€” essays, scripts, poetry, and books
+- **Case Studies** â€” long-form accounts of cultural engagements
 
 ### Speaking & Training
-- **Speaking Topics** — talk topics shown on the /speaking page (title, description, key points, audience, duration, format)
-- **Testimonials** — shown on the home and /speaking pages
+- **Speaking Topics** â€” talk topics shown on the /speaking page (title, description, key points, audience, duration, format)
+- **Testimonials** â€” shown on the home and /speaking pages
 
 Website and digital services are not part of this brand. They are handled by
 REALWINNERS DIGITAL (realwinners.co.ke); the old /work URL redirects there.
 
-### Mic'd Up Initiative
-- **Events** — talks, panels, summits, workshops with photos and recaps
 
 ### Site Settings (singleton)
 - Social media links, contact details, OG image, announcement banner
@@ -118,8 +115,8 @@ REALWINNERS DIGITAL (realwinners.co.ke); the old /work URL redirects there.
 | `cream`     | `#F5F0E8` | Primary text                 |
 
 ### Typography
-- **Display** — Cormorant Garamond (headings, quotes, large text)
-- **Body** — DM Sans (paragraphs, labels, UI)
+- **Display** â€” Cormorant Garamond (headings, quotes, large text)
+- **Body** â€” DM Sans (paragraphs, labels, UI)
 
 ### Key CSS Classes
 ```css
@@ -139,13 +136,13 @@ REALWINNERS DIGITAL (realwinners.co.ke); the old /work URL redirects there.
 
 The contact form at `/api/contact` is set up to log submissions. To send real emails, choose one option:
 
-### Option A — Resend (recommended)
+### Option A â€” Resend (recommended)
 ```bash
 npm install resend
 ```
 Uncomment the Resend block in `src/app/api/contact/route.ts` and add `RESEND_API_KEY` to `.env.local`.
 
-### Option B — Nodemailer (Gmail)
+### Option B â€” Nodemailer (Gmail)
 ```bash
 npm install nodemailer @types/nodemailer
 ```
@@ -163,7 +160,7 @@ vercel
 
 ### Or connect via GitHub
 1. Push to GitHub
-2. Go to [vercel.com](https://vercel.com) → Import project
+2. Go to [vercel.com](https://vercel.com) â†’ Import project
 3. Add all environment variables from `.env.example`
 4. Deploy
 
@@ -185,10 +182,10 @@ Set `STUDIO_USERNAME` and `STUDIO_PASSWORD` in your Vercel environment variables
 | File                                        | What to Replace                          |
 |---------------------------------------------|------------------------------------------|
 | `src/app/about/page.tsx`                    | Photo (remove placeholder, add Image)    |
-| `public/og-image.jpg`                       | Add a 1200×630px OG image               |
+| `public/og-image.jpg`                       | Add a 1200Ã—630px OG image               |
 | `public/images/`                            | Add any static images needed            |
 | Social links in `src/components/layout/Footer.tsx` | Update with real URLs            |
-| Sanity Studio → Site Settings               | All social links, email, phone          |
+| Sanity Studio â†’ Site Settings               | All social links, email, phone          |
 
 ---
 
@@ -196,67 +193,63 @@ Set `STUDIO_USERNAME` and `STUDIO_PASSWORD` in your Vercel environment variables
 
 ```
 siranthony/
-├── src/
-│   ├── app/
-│   │   ├── page.tsx                    # Home
-│   │   ├── layout.tsx                  # Root layout
-│   │   ├── not-found.tsx               # 404
-│   │   ├── about/page.tsx
-│   │   ├── conversations/
-│   │   │   ├── page.tsx                # Post index
-│   │   │   └── [slug]/page.tsx         # Post detail
-│   │   ├── speaking/page.tsx           # Speaking & Training
-│   │   ├── micdup/page.tsx
-│   │   ├── contact/page.tsx
-│   │   ├── studio/[[...tool]]/page.tsx # Sanity Studio
-│   │   └── api/
-│   │       ├── contact/route.ts
-│   │       └── sitemap/route.ts
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Navbar.tsx
-│   │   │   └── Footer.tsx
-│   │   ├── sections/
-│   │   │   ├── HeroSection.tsx
-│   │   │   ├── SignatureQuestion.tsx
-│   │   │   ├── FeaturedPosts.tsx
-│   │   │   ├── Ventures.tsx            # Mic'd Up Initiative + REALWINNERS DIGITAL
-│   │   │   ├── HomeSections.tsx        # Testimonial, MicdupBanner, HomeCTA
-│   │   │   └── ContactForm.tsx
-│   │   └── ui/
-│   │       ├── index.tsx               # AnimatedSection, GoldLine, etc.
-│   │       └── PortableTextRenderer.tsx
-│   ├── lib/
-│   │   ├── sanity.ts
-│   │   ├── queries.ts
-│   │   └── utils.ts
-│   ├── types/index.ts
-│   ├── styles/globals.css
-│   └── middleware.ts
-├── sanity/
-│   └── schemas/
-│       ├── index.ts
-│       ├── post.ts
-│       ├── author.ts
-│       ├── service.ts
-│       ├── speakingTopic.ts
-│       ├── testimonial.ts
-│       ├── micdupEvent.ts
-│       └── siteSettings.ts
-├── sanity.config.ts
-├── next.config.ts
-├── tailwind.config.ts
-├── tsconfig.json
-├── vercel.json
-├── .env.example
-└── package.json
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ page.tsx                    # Home
+â”‚   â”‚   â”œâ”€â”€ layout.tsx                  # Root layout
+â”‚   â”‚   â”œâ”€â”€ not-found.tsx               # 404
+â”‚   â”‚   â”œâ”€â”€ about/page.tsx
+â”‚   â”‚   â”œâ”€â”€ conversations/
+â”‚   â”‚   â”‚   â”œâ”€â”€ page.tsx                # Post index
+â”‚   â”‚   â”‚   â””â”€â”€ [slug]/page.tsx         # Post detail
+â”‚   â”‚   â”œâ”€â”€ speaking/page.tsx           # Speaking & Training
+â”‚   â”‚   â”œâ”€â”€ contact/page.tsx
+â”‚   â”‚   â”œâ”€â”€ studio/[[...tool]]/page.tsx # Sanity Studio
+â”‚   â”‚   â””â”€â”€ api/
+â”‚   â”‚       â”œâ”€â”€ contact/route.ts
+â”‚   â”‚       â””â”€â”€ sitemap/route.ts
+â”‚   â”œâ”€â”€ components/
+â”‚   â”‚   â”œâ”€â”€ layout/
+â”‚   â”‚   â”‚   â”œâ”€â”€ Navbar.tsx
+â”‚   â”‚   â”‚   â””â”€â”€ Footer.tsx
+â”‚   â”‚   â”œâ”€â”€ sections/
+â”‚   â”‚   â”‚   â”œâ”€â”€ HeroSection.tsx
+â”‚   â”‚   â”‚   â”œâ”€â”€ SignatureQuestion.tsx
+â”‚   â”‚   â”‚   â”œâ”€â”€ FeaturedPosts.tsx
+â”‚   â”‚   â”‚   â””â”€â”€ ContactForm.tsx
+â”‚   â”‚   â””â”€â”€ ui/
+â”‚   â”‚       â”œâ”€â”€ index.tsx               # AnimatedSection, GoldLine, etc.
+â”‚   â”‚       â””â”€â”€ PortableTextRenderer.tsx
+â”‚   â”œâ”€â”€ lib/
+â”‚   â”‚   â”œâ”€â”€ sanity.ts
+â”‚   â”‚   â”œâ”€â”€ queries.ts
+â”‚   â”‚   â””â”€â”€ utils.ts
+â”‚   â”œâ”€â”€ types/index.ts
+â”‚   â”œâ”€â”€ styles/globals.css
+â”‚   â””â”€â”€ middleware.ts
+â”œâ”€â”€ sanity/
+â”‚   â””â”€â”€ schemas/
+â”‚       â”œâ”€â”€ index.ts
+â”‚       â”œâ”€â”€ post.ts
+â”‚       â”œâ”€â”€ author.ts
+â”‚       â”œâ”€â”€ service.ts
+â”‚       â”œâ”€â”€ speakingTopic.ts
+â”‚       â”œâ”€â”€ testimonial.ts
+â”‚       â””â”€â”€ siteSettings.ts
+â”œâ”€â”€ sanity.config.ts
+â”œâ”€â”€ next.config.ts
+â”œâ”€â”€ tailwind.config.ts
+â”œâ”€â”€ tsconfig.json
+â”œâ”€â”€ vercel.json
+â”œâ”€â”€ .env.example
+â””â”€â”€ package.json
 ```
 
 ---
 
 ## The Brand
 
-**Sir Anthony** — Conversationalist & Cultural Thinker
+**Sir Anthony** â€” Conversationalist & Cultural Thinker
 
 The brand is a cultural one, end to end. Sir Anthony works in three layers: **Cultural
 Intelligence** (talks, panels, public conversations), **Cultural Training** (multi-session
@@ -266,4 +259,4 @@ or web-services offering in this brand.
 
 *Who made you normal? That's the question. That's the work.*
 
-Founder, [Mic'd Up Initiative](https://micdupinitiative.site) and [REALWINNERS DIGITAL](https://realwinners.co.ke)
+

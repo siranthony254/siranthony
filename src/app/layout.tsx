@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from 'next'
+﻿import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import '@/styles/globals.css'
 import { Navbar } from '@/components/layout/Navbar'
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     'Conversationalist and cultural thinker in Nairobi. I help people, organisations and campuses see the culture they have built, and build the next part on purpose.',
   keywords: [
     'Sir Anthony', 'cultural thinker', 'conversationalist', 'Africa leadership',
-    'Who Made You Normal', /* HIDDEN: Mic'd Up — "Mic'd Up Initiative", */ 'cultural training', 'Kenya',
+    'Who Made You Normal', 'cultural training', 'Kenya',
     'organizational culture', 'thought leadership', 'cultural intelligence',
     'responsible influence', 'campus culture', 'public speaking Africa',
   ],
@@ -102,13 +102,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     }
                   ],
                   "worksFor": [
-                    // HIDDEN: Mic'd Up — uncomment to list it in search-engine data again.
-                    // {
-                    //   "@type": "Organization",
-                    //   "name": "Mic'd Up Initiative",
-                    //   "url": "https://micdupinitiative.site",
-                    //   "description": "A campus movement founded by Sir Anthony, shaping young voices and responsible cultural influence across Africa."
-                    // },
                     {
                       "@type": "Organization",
                       "name": "REALWINNERS DIGITAL",
@@ -164,16 +157,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         "@type": "Answer",
                         "text": "A cultural intelligence consultation involves moving past surface-level values statements on a wall to build a genuinely lived organization culture. The process includes deep team conversations, interactive workshops, and leadership advisory sessions. This framework helps teams examine their daily operational choices, align their communication strategies, and equip their members to actively shape a positive workplace culture."
                       }
-                    },
-                    // HIDDEN: Mic'd Up — uncomment to restore this FAQ entry.
-                    // {
-                    //   "@type": "Question",
-                    //   "name": "How can institutions and campuses partner with the Mic’d Up Initiative?",
-                    //   "acceptedAnswer": {
-                    //     "@type": "Answer",
-                    //     "text": "Institutions, campuses, and organizations can partner with the Mic'd Up Initiative to mentor the next generation of African leaders. Partnership avenues include hosting dialogue summits, campus debates, values-based leadership training, and media production collaborations. The initiative focuses on discovering young voices and building responsible cultural influence across the continent."
-                    //   }
-                    // }
+                    }
                   ]
                 }
               ]

@@ -1,4 +1,4 @@
-import { defineType, defineField } from 'sanity'
+﻿import { defineType, defineField } from 'sanity'
 
 export const testimonialSchema = defineType({
   name: 'testimonial',
@@ -9,7 +9,7 @@ export const testimonialSchema = defineType({
       name: 'quote',
       title: 'Quote',
       type: 'text',
-      rows: 5,
+      rows: 4,
       validation: r => r.required(),
     }),
     defineField({
@@ -22,13 +22,13 @@ export const testimonialSchema = defineType({
       name: 'role',
       title: 'Role / Title',
       type: 'string',
+      description: 'e.g. "CEO", "Event Organizer"',
       validation: r => r.required(),
     }),
     defineField({
       name: 'organization',
       title: 'Organization',
       type: 'string',
-      validation: r => r.required(),
     }),
     defineField({
       name: 'image',
@@ -37,36 +37,26 @@ export const testimonialSchema = defineType({
       options: { hotspot: true },
     }),
     defineField({
-      name: 'context',
-      title: 'Context',
+      name: 'category',
+      title: 'Category',
       type: 'string',
-      description: 'What engagement this testimonial is about — e.g. Cultural Training, Keynote',
       options: {
         list: [
-          { title: 'Keynote / Talk',    value: 'keynote' },
-          { title: 'Cultural Training', value: 'training' },
-          { title: 'Cultural Advisory', value: 'advisory' },
-          { title: "Mic'd Up",         value: 'micdup' },
+          { title: 'Speaking',         value: 'speaking' },
+          { title: 'Personal Brand',   value: 'brand' },
           { title: 'General',          value: 'general' },
         ],
       },
-    }),
-    defineField({
-      name: 'featured',
-      title: 'Show on Home Page',
-      type: 'boolean',
-      initialValue: false,
+      initialValue: 'general',
     }),
     defineField({
       name: 'order',
       title: 'Display Order',
       type: 'number',
-      validation: r => r.required(),
+      initialValue: 0,
     }),
   ],
-  orderings: [
-    { title: 'Display Order', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] },
-  ],
+  orderings: [{ title: 'Order', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] }],
   preview: {
     select: { title: 'author', subtitle: 'organization', media: 'image' },
   },

@@ -1,4 +1,4 @@
-import { revalidatePath, revalidateTag } from 'next/cache'
+﻿import { revalidatePath, revalidateTag } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 
 /**
@@ -42,7 +42,6 @@ export async function POST(request: NextRequest) {
       videoConversation: ['/conversations', '/'],
       author: ['/conversations', '/about'],
       gallery: ['/gallery'],
-      micdupEvent: ['/micdup', '/'],
       ebook: ['/portfolio'],
       caseStudy: ['/portfolio', '/'],
       intellectualWork: ['/portfolio', '/'],

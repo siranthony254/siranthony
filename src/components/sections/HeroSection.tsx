@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown } from 'lucide-react'
@@ -95,7 +95,6 @@ export function HeroSection({ siteSettings }: { siteSettings?: SiteSettings | nu
             </motion.div>
 
             <motion.div {...fadeUp(0.55)} className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-              {/* HIDDEN: Speaking — <Link href="/speaking" className="btn-gold">Speaking &amp; training</Link> */}
               <Link href="/contact" className="btn-gold">
                 Start a conversation
               </Link>
@@ -107,17 +106,6 @@ export function HeroSection({ siteSettings }: { siteSettings?: SiteSettings | nu
             <motion.div {...fadeUp(0.7)}>
               <p className="font-body text-xs text-cream/35 uppercase tracking-widest">
                 Founder,{' '}
-                {/* HIDDEN: Mic'd Up — uncomment to show it in the founder line again.
-                <a
-                  href="https://micdupinitiative.site"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gold/60 hover:text-gold transition-colors"
-                >
-                  Mic&apos;d Up Initiative
-                </a>
-                {' '}&amp;{' '}
-                */}
                 <a
                   href="https://realwinners.co.ke"
                   target="_blank"
@@ -130,56 +118,41 @@ export function HeroSection({ siteSettings }: { siteSettings?: SiteSettings | nu
             </motion.div>
           </div>
 
-          {/* Right — Branded Image + Ripple visual */}
+          {/* Right — Animated concentric circles with hero photo */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden lg:flex items-center justify-center"
+            className="hidden lg:flex items-center justify-center relative"
           >
-            <div className="relative w-[600px] h-[600px] flex items-center justify-center">
-              <RippleCircles />
-
-              {/* Branded Image - 1.5x larger than before */}
-              {siteSettings?.homepageHeroImage?.asset?.url && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 1.0, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 flex items-center justify-center"
-                >
-                  <div className="relative w-96 h-96 md:w-[28rem] md:h-[28rem] lg:w-[36rem] lg:h-[36rem]">
-                    <Image
-                      src={urlFor(siteSettings.homepageHeroImage).width(1400).auto('format').url()}
-                      alt={siteSettings.homepageHeroImage.alt || 'Sir Anthony'}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 70vw, 36rem"
-                      quality={70}
-                      className="object-cover rounded-2xl shadow-2xl"
-                      style={{ objectPosition: 'center' }}
-                    />
-                    {/* Premium glow effect */}
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-gold/15 to-transparent pointer-events-none" />
-                  </div>
-                </motion.div>
-              )}
-            </div>
+            <RippleCircles />
+            {siteSettings?.homepageHeroImage?.asset?.url && (
+              <div className="absolute z-10 w-[320px] h-[400px] xl:w-[340px] xl:h-[420px] rounded-2xl overflow-hidden shadow-2xl shadow-black/40 rotate-[4deg] translate-x-[20px] translate-y-[20px]">
+                <Image
+                  src={urlFor(siteSettings.homepageHeroImage).width(700).auto('format').url()}
+                  alt={siteSettings.homepageHeroImage.alt || 'Sir Anthony'}
+                  fill
+                  priority
+                  sizes="340px"
+                  quality={75}
+                  className="object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent" />
+              </div>
+            )}
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll cue */}
+      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        transition={{ delay: 1.2, duration: 0.8 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <span className="font-body text-[0.65rem] text-cream/30 uppercase tracking-widest">
-          Scroll
-        </span>
-        <ArrowDown size={14} className="text-gold/40 animate-bounce" />
+        <span className="font-body text-xs text-cream/30 uppercase tracking-widest">Scroll</span>
+        <ArrowDown size={16} className="text-gold/40 animate-bounce" />
       </motion.div>
     </section>
   )

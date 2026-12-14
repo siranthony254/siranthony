@@ -1,8 +1,7 @@
-import { postSchema }          from './post'
+﻿import { postSchema }          from './post'
 import { authorSchema }        from './author'
 import { speakingTopicSchema } from './speakingTopic'
 import { testimonialSchema }   from './testimonial'
-import { micdupEventSchema }   from './micdupEvent'
 import { gallerySchema }       from './gallery'
 import { videoConversationSchema } from './videoConversation'
 import { ebookSchema }         from './ebook'
@@ -26,8 +25,6 @@ export const schemaTypes = [
   speakingTopicSchema,
   // Social proof
   testimonialSchema,
-  // Mic'd Up
-  micdupEventSchema,
   // Config
   siteSettingsSchema,
   impactNumbersSchema,

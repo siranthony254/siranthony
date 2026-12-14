@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
@@ -12,7 +12,6 @@ const NAV_LINKS = [
   { href: '/conversations', label: 'Conversations' },
   { href: '/portfolio',     label: 'Body of Work' },
   { href: '/gallery',       label: 'Gallery' },
-  // HIDDEN: Mic'd Up — { href: '/micdup',        label: "Mic'd Up" },
 ]
 
 export function Navbar() {
